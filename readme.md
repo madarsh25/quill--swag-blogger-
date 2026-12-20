@@ -24,6 +24,7 @@ The project focuses on implementing practical full-stack development concepts, i
 ## Tech Stack
 
 ### Backend
+
 - Node.js
 - Express.js
 - MySQL
@@ -32,6 +33,7 @@ The project focuses on implementing practical full-stack development concepts, i
 - REST API Architecture
 
 ### Frontend
+
 - React.js
 - JavaScript
 - Vite
@@ -126,7 +128,7 @@ Make sure you have the following installed:
    npm run dev
    ```
 
-*Note: Run the installation and startup commands from the respective backend and frontend directories. Adjust environment variables according to your local configuration.*
+_Note: Run the installation and startup commands from the respective backend and frontend directories. Adjust environment variables according to your local configuration._
 
 ## Learning Outcomes
 

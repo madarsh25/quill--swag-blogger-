@@ -6,23 +6,15 @@ const Footer = () => {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
-            <Link to="/" className="inline-flex items-center gap-2 text-on-dark">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                className="text-primary"
-              >
-                <line x1="12" y1="3" x2="12" y2="21" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
-                <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
-              </svg>
-              <span className="font-serif text-xl font-medium text-on-dark">Quill</span>
+            <Link to="/" className="inline-flex items-center gap-4 text-on-dark">
+              <span className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden">
+                <img
+                  src="/quill-logo.png"
+                  alt="Quill logo"
+                  className="h-full w-full scale-[1.5] object-contain"
+                />
+              </span>
+              <span className="font-serif text-5xl font-medium text-on-dark">Quill</span>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-on-dark-soft">
               A quiet, literary space for thoughtful writing and open reading.
@@ -35,8 +27,13 @@ const Footer = () => {
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
+                <Link to="/explore" className="hover:text-on-dark">
+                  Explore (For You)
+                </Link>
+              </li>
+              <li>
                 <Link to="/blogs" className="hover:text-on-dark">
-                  Explore Blogs
+                  Community Blogs
                 </Link>
               </li>
               <li>

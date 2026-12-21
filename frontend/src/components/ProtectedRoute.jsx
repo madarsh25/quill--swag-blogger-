@@ -9,8 +9,12 @@ const ProtectedRoute = ({ children, message }) => {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
         <div className="rounded-lg border border-hairline bg-surface-card p-10 dark:border-surface-dark-elevated dark:bg-surface-dark-soft">
-          <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-canvas text-ink dark:bg-surface-dark-elevated dark:text-on-dark">
-            <Lock className="h-5 w-5" />
+          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center overflow-hidden">
+            <img
+              src="/quill-logo.png"
+              alt="Quill logo"
+              className="h-full w-full scale-[1.45] object-contain"
+            />
           </div>
           <h2 className="font-serif text-3xl text-ink dark:text-on-dark">
             Sign in required

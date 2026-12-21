@@ -44,6 +44,13 @@ const LoginPage = () => {
     <div className="mx-auto flex min-h-[calc(100vh-14rem)] max-w-md items-center px-4 py-16">
       <div className="w-full rounded-lg border border-hairline bg-surface-card p-8 dark:border-surface-dark-elevated dark:bg-surface-dark-soft sm:p-10">
         <div className="text-center">
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center overflow-hidden">
+            <img
+              src="/quill-logo.png"
+              alt="Quill logo"
+              className="h-full w-full scale-[1.45] object-contain"
+            />
+          </div>
           <h1 className="font-serif text-4xl text-ink dark:text-on-dark">Sign in</h1>
           <p className="mt-2 text-sm text-muted dark:text-on-dark-soft">
             Enter your username or email to continue.

@@ -1,25 +1,17 @@
-import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Moon, Sun, Menu, X, LogOut } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
+import { useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Moon, Sun, Menu, X, LogOut } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 
 const QuillMark = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    className="text-primary"
-  >
-    <line x1="12" y1="3" x2="12" y2="21" />
-    <line x1="3" y1="12" x2="21" y2="12" />
-    <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
-    <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
-  </svg>
+  <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden">
+    <img
+      src="/quill-logo.png"
+      alt="Quill logo"
+      className="h-full w-full scale-[1.5] object-contain"
+    />
+  </span>
 );
 
 const Navbar = () => {
@@ -31,14 +23,14 @@ const Navbar = () => {
   const handleLogout = () => {
     logout();
     setMenuOpen(false);
-    navigate('/');
+    navigate("/");
   };
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
       isActive
-        ? 'text-ink dark:text-on-dark'
-        : 'text-muted hover:text-ink dark:text-on-dark-soft dark:hover:text-on-dark'
+        ? "text-ink dark:text-on-dark"
+        : "text-muted hover:text-ink dark:text-on-dark-soft dark:hover:text-on-dark"
     }`;
 
   return (
@@ -50,12 +42,17 @@ const Navbar = () => {
           onClick={() => setMenuOpen(false)}
         >
           <QuillMark />
-          <span className="font-serif text-2xl font-medium tracking-tight">Quill</span>
+          <span className="font-serif text-2xl font-medium tracking-tight">
+            Quill
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          <NavLink to="/blogs" className={navLinkClass}>
+          <NavLink to="/explore" className={navLinkClass}>
             Explore
+          </NavLink>
+          <NavLink to="/blogs" className={navLinkClass}>
+            Blogs
           </NavLink>
 
           {isAuthenticated && (
@@ -64,7 +61,7 @@ const Navbar = () => {
                 Write
               </NavLink>
               <NavLink to="/profile" className={navLinkClass}>
-                {user?.username || 'Profile'}
+                {user?.username || "Profile"}
               </NavLink>
             </>
           )}
@@ -72,10 +69,14 @@ const Navbar = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-ink transition-colors hover:bg-surface-soft dark:border-surface-dark-elevated dark:text-on-dark dark:hover:bg-surface-dark-elevated"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
           </button>
 
           {isAuthenticated ? (
@@ -109,10 +110,14 @@ const Navbar = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-ink dark:border-surface-dark-elevated dark:text-on-dark"
           >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {isDark ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
           </button>
           <button
             type="button"
@@ -120,7 +125,11 @@ const Navbar = () => {
             aria-label="Toggle menu"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-ink dark:border-surface-dark-elevated dark:text-on-dark"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
@@ -128,15 +137,34 @@ const Navbar = () => {
       {menuOpen && (
         <div className="border-t border-hairline bg-canvas px-4 py-5 dark:border-surface-dark-elevated dark:bg-surface-dark md:hidden">
           <div className="flex flex-col gap-3">
-            <NavLink to="/blogs" className={navLinkClass} onClick={() => setMenuOpen(false)}>
-              Explore Blogs
+            <NavLink
+              to="/explore"
+              className={navLinkClass}
+              onClick={() => setMenuOpen(false)}
+            >
+              Explore (For You)
+            </NavLink>
+            <NavLink
+              to="/blogs"
+              className={navLinkClass}
+              onClick={() => setMenuOpen(false)}
+            >
+              Community Blogs
             </NavLink>
             {isAuthenticated ? (
               <>
-                <NavLink to="/create" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+                <NavLink
+                  to="/create"
+                  className={navLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
                   Write a Story
                 </NavLink>
-                <NavLink to="/profile" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+                <NavLink
+                  to="/profile"
+                  className={navLinkClass}
+                  onClick={() => setMenuOpen(false)}
+                >
                   Profile ({user?.username})
                 </NavLink>
                 <button

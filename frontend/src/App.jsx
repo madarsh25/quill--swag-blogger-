@@ -11,6 +11,7 @@ import BlogFeedPage from './pages/BlogFeedPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import CreatePostPage from './pages/CreatePostPage';
 import ProfilePage from './pages/ProfilePage';
+import ExplorePage from './pages/ExplorePage';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />
+              <Route path="/explore" element={<ExplorePage />} />
               <Route path="/blogs" element={<BlogFeedPage />} />
               <Route path="/blogs/:id" element={<BlogDetailPage />} />
               <Route

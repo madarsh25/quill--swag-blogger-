@@ -68,9 +68,18 @@ const LandingPage = () => {
 
           <div className="lg:col-span-5">
             <div className="rounded-xl bg-surface-dark p-8 text-on-dark">
-              <p className="text-xs font-medium uppercase tracking-[1.5px] text-accent-amber">
-                Reading room
-              </p>
+              <div className="flex items-center gap-3">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden">
+                  <img
+                    src="/quill-logo.png"
+                    alt="Quill logo"
+                    className="h-full w-full scale-[1.45] object-contain"
+                  />
+                </span>
+                <p className="text-xs font-medium uppercase tracking-[1.5px] text-accent-amber">
+                  Reading room
+                </p>
+              </div>
               <p className="mt-5 font-serif text-3xl leading-snug text-on-dark">
                 “Good writing is clear thinking made visible.”
               </p>

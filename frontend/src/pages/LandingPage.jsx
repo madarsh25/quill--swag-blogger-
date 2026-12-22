@@ -1,24 +1,26 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import api, { getErrorMessage } from '../api/api';
-import PostCard from '../components/PostCard';
-import Spinner from '../components/Spinner';
-import Alert from '../components/Alert';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import api, { getErrorMessage } from "../api/api";
+import PostCard from "../components/PostCard";
+import Spinner from "../components/Spinner";
+import Alert from "../components/Alert";
 
 const LandingPage = () => {
   const [recentPosts, setRecentPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchRecent = async () => {
       try {
         setLoading(true);
-        const { data } = await api.get('/posts', { params: { limit: 6, sort: 'newest' } });
+        const { data } = await api.get("/posts", {
+          params: { limit: 6, sort: "newest" },
+        });
         setRecentPosts(data.data || []);
       } catch (err) {
-        setError(getErrorMessage(err, 'Could not load recent stories.'));
+        setError(getErrorMessage(err, "Could not load recent stories."));
       } finally {
         setLoading(false);
       }
@@ -39,16 +41,17 @@ const LandingPage = () => {
               Where thoughtful writing finds its readers.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-body dark:text-on-dark-soft sm:text-lg">
-              Explore essays, stories, and ideas freely as a visitor—or create an account to
-              publish your own work, like pieces you enjoy, and join the conversation.
+              Explore essays, stories, and ideas freely as a visitor—or create
+              an account to publish your own work, like pieces you enjoy, and
+              join the conversation.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
-                to="/blogs"
+                to="/explore"
                 className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-on-primary transition-colors active:bg-primary-active"
               >
-                Explore as Visitor
+                Explore
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -96,23 +99,30 @@ const LandingPage = () => {
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-3">
             <div className="rounded-lg border border-hairline bg-canvas p-7 dark:border-surface-dark-elevated dark:bg-surface-dark">
-              <h3 className="font-serif text-2xl text-ink dark:text-on-dark">Read openly</h3>
+              <h3 className="font-serif text-2xl text-ink dark:text-on-dark">
+                Read openly
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-body dark:text-on-dark-soft">
-                Browse the entire catalog, read full essays, and view community comments without
-                creating an account.
+                Browse the entire catalog, read full essays, and view community
+                comments without creating an account.
               </p>
             </div>
             <div className="rounded-lg border border-hairline bg-canvas p-7 dark:border-surface-dark-elevated dark:bg-surface-dark">
-              <h3 className="font-serif text-2xl text-ink dark:text-on-dark">Write simply</h3>
+              <h3 className="font-serif text-2xl text-ink dark:text-on-dark">
+                Write simply
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-body dark:text-on-dark-soft">
-                A distraction-free editor for drafting, publishing, editing, and managing your own
-                stories.
+                A distraction-free editor for drafting, publishing, editing, and
+                managing your own stories.
               </p>
             </div>
             <div className="rounded-lg border border-hairline bg-canvas p-7 dark:border-surface-dark-elevated dark:bg-surface-dark">
-              <h3 className="font-serif text-2xl text-ink dark:text-on-dark">Converse thoughtfully</h3>
+              <h3 className="font-serif text-2xl text-ink dark:text-on-dark">
+                Converse thoughtfully
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-body dark:text-on-dark-soft">
-                Like articles you appreciate and leave comments backed by secure JWT authentication.
+                Like articles you appreciate and leave comments backed by secure
+                JWT authentication.
               </p>
             </div>
           </div>
@@ -143,7 +153,9 @@ const LandingPage = () => {
         {!loading && error && <Alert type="error" message={error} />}
         {!loading && !error && recentPosts.length === 0 && (
           <div className="rounded-lg border border-hairline bg-surface-card p-12 text-center dark:border-surface-dark-elevated dark:bg-surface-dark-soft">
-            <h3 className="font-serif text-2xl text-ink dark:text-on-dark">No stories yet</h3>
+            <h3 className="font-serif text-2xl text-ink dark:text-on-dark">
+              No stories yet
+            </h3>
             <p className="mt-2 text-sm text-body dark:text-on-dark-soft">
               Be the first writer to publish something on Quill.
             </p>
@@ -171,7 +183,8 @@ const LandingPage = () => {
             Have something worth saying?
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-on-primary/90 sm:text-base">
-            Join Quill to publish your own essays and participate in the community.
+            Join Quill to publish your own essays and participate in the
+            community.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
